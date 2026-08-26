@@ -1,0 +1,1412 @@
+<title>ClaudeX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --bg:        #EDE9F9;
+  --surf:      #FFFFFF;
+  --surf2:     #F5F2FE;
+  --primary:   #4F3CC9;
+  --primary-l: #7B6FDD;
+  --accent:    #18DCA0;
+  --acc-bg:    rgba(24,220,160,.13);
+  --text:      #190F3B;
+  --muted:     #7868A6;
+  --border:    rgba(79,60,201,.12);
+  --shadow:    0 4px 24px rgba(79,60,201,.10);
+  --spark:     #18DCA0;
+  --surge:     #4F3CC9;
+  --storm:     #E84393;
+  --r:         14px;
+  --glass:     rgba(79,60,201,.06);
+  --ff-head:   'Syne', sans-serif;
+  --ff-body:   'DM Sans', sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E0B1C; --surf:#1B1733; --surf2:#231F40;
+    --text:#EEE9FF; --muted:#9C8EC9; --border:rgba(255,255,255,.08);
+    --shadow:0 4px 24px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E0B1C; --surf:#1B1733; --surf2:#231F40;
+  --text:#EEE9FF; --muted:#9C8EC9; --border:rgba(255,255,255,.08);
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-body);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;transition:background .3s,color .3s}
+h1,h2,h3,h4,h5{font-family:var(--ff-head);line-height:1.15}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--ff-body);cursor:pointer;border:none;outline:none}
+img{max-width:100%}
+
+/* ── UTIL ── */
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:50px;font-weight:600;font-size:.95rem;transition:all .2s;white-space:nowrap}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-l);transform:translateY(-1px);box-shadow:0 6px 20px rgba(79,60,201,.35)}
+.btn-accent{background:var(--accent);color:#0E0B1C}
+.btn-accent:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:2px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.tag-accent{background:var(--acc-bg);color:var(--accent)}
+.card{background:var(--surf);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.page{display:none}
+.page.active{display:block}
+
+/* ── NAV ── */
+#nav{position:sticky;top:0;z-index:100;background:rgba(13,10,26,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(150,130,255,.12);padding:14px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:var(--ff-head);font-size:1.3rem;font-weight:800;color:var(--primary)}
+.logo span{color:var(--accent)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+#theme-btn{background:var(--surf2);border:1px solid var(--border);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--muted);transition:all .2s}
+#theme-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+/* ── HERO ── */
+.hero{padding:90px 0 70px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.hero h1{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;line-height:1.08;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero p{font-size:1.1rem;color:var(--muted);margin-bottom:32px;max-width:460px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:28px;margin-top:40px}
+.stat-item .num{font-family:var(--ff-head);font-size:1.6rem;font-weight:800;color:var(--primary)}
+.stat-item .lbl{font-size:.8rem;color:var(--muted);font-weight:500}
+
+/* ── LIVE DEMO (animated hero visual) ── */
+.hero-visual{position:relative}
+.demo-window{background:var(--surf);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.demo-titlebar{background:var(--surf2);padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.demo-dot{width:10px;height:10px;border-radius:50%}
+.demo-title{font-size:.78rem;color:var(--muted);font-weight:500;margin-left:4px}
+.demo-body{padding:20px;font-size:.85rem;line-height:1.7}
+.demo-msg{margin-bottom:14px;animation:fadeUp .5s ease both}
+.demo-msg.user{text-align:right}
+.demo-bubble{display:inline-block;padding:10px 14px;border-radius:12px;max-width:85%;text-align:left}
+.demo-bubble.user-b{background:var(--primary);color:#fff;border-radius:12px 12px 2px 12px}
+.demo-bubble.ai-b{background:var(--surf2);border:1px solid var(--border);border-radius:12px 12px 12px 2px}
+.demo-label{font-size:.7rem;color:var(--muted);margin-bottom:4px;font-weight:600}
+.cursor{display:inline-block;width:2px;height:14px;background:var(--accent);margin-left:1px;animation:blink 1s infinite}
+.float-tag{position:absolute;background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:.78rem;font-weight:600;box-shadow:var(--shadow);animation:float 3s ease-in-out infinite}
+.float-tag.a{top:-20px;right:20px;animation-delay:0s}
+.float-tag.b{bottom:10px;left:-20px;animation-delay:1.5s}
+
+/* ── TRUST BAR ── */
+.trust-bar{padding:28px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.trust-inner{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);font-weight:500}
+.trust-icon{font-size:1.1rem}
+
+/* ── SECTION HEADER ── */
+.sec-header{text-align:center;margin-bottom:56px}
+.sec-header h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;margin-bottom:12px}
+.sec-header p{font-size:1.05rem;color:var(--muted);max-width:520px;margin:0 auto}
+
+/* ── FEATURES ── */
+.features{padding:80px 0}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feat-card{padding:28px;border-radius:var(--r);background:var(--surf);border:1px solid var(--border);transition:all .25s}
+.feat-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(79,60,201,.15)}
+.feat-icon{font-size:1.8rem;margin-bottom:16px}
+.feat-card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.feat-card p{font-size:.9rem;color:var(--muted);line-height:1.65}
+
+/* ── CURRICULUM ── */
+.curriculum{padding:80px 0;background:var(--surf2)}
+.curr-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:40px;flex-wrap:wrap}
+.curr-tab{padding:8px 20px;border-radius:50px;font-size:.85rem;font-weight:600;border:2px solid var(--border);background:transparent;color:var(--muted);transition:all .2s}
+.curr-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.curr-modules{display:grid;gap:12px;max-width:760px;margin:0 auto}
+.mod-row{display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--surf);border-radius:10px;border:1px solid var(--border);transition:all .2s}
+.mod-row:hover{border-color:var(--primary-l);box-shadow:var(--shadow)}
+.mod-num{font-family:var(--ff-head);font-size:.85rem;font-weight:700;color:var(--muted);min-width:28px}
+.mod-info{flex:1}
+.mod-title{font-weight:600;font-size:.95rem;margin-bottom:2px}
+.mod-meta{font-size:.78rem;color:var(--muted)}
+.mod-tier{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:20px}
+.tier-spark{background:rgba(24,220,160,.15);color:#0aad7c}
+.tier-surge{background:rgba(79,60,201,.15);color:var(--primary)}
+.tier-storm{background:rgba(232,67,147,.15);color:#E84393}
+
+/* ── TESTIMONIALS ── */
+.testimonials{padding:80px 0}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.test-card{padding:28px;border-radius:var(--r);background:var(--surf);border:1px solid var(--border)}
+.test-stars{color:#F59E0B;font-size:1.1rem;margin-bottom:14px;letter-spacing:2px}
+.test-quote{font-size:.92rem;color:var(--muted);line-height:1.7;margin-bottom:20px;font-style:italic}
+.test-author{display:flex;align-items:center;gap:10px}
+.test-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;color:#fff}
+.test-name{font-weight:600;font-size:.9rem}
+.test-role{font-size:.78rem;color:var(--muted)}
+
+/* ── PRICING ── */
+.pricing{padding:80px 0;background:var(--surf2)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:980px;margin:0 auto}
+.price-card{padding:32px;border-radius:var(--r);background:var(--surf);border:2px solid var(--border);position:relative;transition:all .25s;cursor:pointer}
+.price-card.featured{border-color:var(--primary);transform:scale(1.04)}
+.price-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;padding:4px 14px;border-radius:20px;font-size:.75rem;font-weight:700;white-space:nowrap}
+.price-plan{font-family:var(--ff-head);font-size:1.4rem;font-weight:800;margin-bottom:4px}
+.price-tier-label{font-size:.8rem;color:var(--muted);font-weight:500;margin-bottom:20px}
+.price-amount{display:flex;align-items:flex-end;gap:4px;margin-bottom:8px}
+.price-dollar{font-size:1.2rem;font-weight:700;color:var(--muted);align-self:flex-start;padding-top:4px}
+.price-num{font-family:var(--ff-head);font-size:3rem;font-weight:800;line-height:1}
+.price-once{font-size:.8rem;color:var(--muted);margin-bottom:24px}
+.price-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.price-list li{display:flex;align-items:flex-start;gap:8px;font-size:.9rem}
+.price-list li::before{content:'✓';color:var(--accent);font-weight:700;flex-shrink:0}
+.price-btn{width:100%;padding:14px;border-radius:50px;font-weight:700;font-size:.95rem;border:none;cursor:pointer;transition:all .2s}
+.price-card:hover{transform:scale(1.02);box-shadow:var(--shadow)}
+.price-card.featured:hover{transform:scale(1.05)}
+
+/* ── FAQ ── */
+.faq{padding:80px 0}
+.faq-list{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.faq-item{background:var(--surf);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.faq-q{width:100%;text-align:left;padding:20px 24px;font-weight:600;font-size:.95rem;display:flex;justify-content:space-between;align-items:center;background:none;color:var(--text);transition:color .2s}
+.faq-q:hover{color:var(--primary)}
+.faq-q .arrow{transition:transform .3s;color:var(--muted);font-size:.8rem}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;font-size:.9rem;color:var(--muted);line-height:1.7}
+.faq-item.open .faq-a{max-height:300px}
+.faq-a-inner{padding:0 24px 20px}
+
+/* ── FOOTER ── */
+footer{padding:48px 0 32px;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.85rem}
+footer .logo{display:inline-block;margin-bottom:12px}
+.footer-links{display:flex;gap:20px;justify-content:center;margin:16px 0;font-size:.85rem}
+.footer-links a:hover{color:var(--primary)}
+.footer-legal{font-size:.78rem;color:var(--muted);margin-top:16px}
+.refund-warning{display:inline-flex;align-items:center;gap:6px;background:rgba(232,67,147,.10);color:#E84393;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600;margin-top:10px}
+
+/* ── PAYMENT PAGE ── */
+#pg-payment{min-height:100vh;padding:40px 0 80px}
+.pay-back{display:inline-flex;align-items:center;gap:8px;background:var(--glass);color:var(--muted);font-size:.82rem;font-weight:600;letter-spacing:.03em;padding:8px 16px 8px 12px;border-radius:50px;border:1px solid rgba(255,255,255,.1);margin-bottom:32px;transition:all .2s;backdrop-filter:blur(8px)}
+.pay-back:hover{color:var(--text);border-color:var(--primary);background:rgba(99,83,255,.08);transform:translateX(-2px)}
+.pay-back svg{transition:transform .2s}
+.pay-back:hover svg{transform:translateX(-2px)}
+.pay-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:start;max-width:900px;margin:0 auto}
+.order-card{padding:28px;border-radius:var(--r)}
+.order-plan-badge{display:flex;align-items:center;gap:12px;padding:16px;background:var(--surf2);border-radius:10px;margin-bottom:24px}
+.order-plan-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.order-plan-name{font-family:var(--ff-head);font-weight:700}
+.order-plan-sub{font-size:.82rem;color:var(--muted)}
+.order-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:.9rem}
+.order-line.total{border-bottom:none;font-weight:700;font-size:1rem;color:var(--text)}
+.order-line.no-refund{border-bottom:none;font-size:.78rem;color:#E84393;font-weight:600;padding-top:8px}
+.pay-form-card{padding:28px;border-radius:var(--r)}
+.form-title{font-size:1.15rem;font-weight:700;margin-bottom:22px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:var(--muted)}
+.form-group input,.form-group select{width:100%;padding:12px 14px;border-radius:8px;border:1.5px solid var(--border);background:var(--surf2);color:var(--text);font-family:var(--ff-body);font-size:.9rem;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--primary)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card-icons{display:flex;gap:6px;margin-bottom:18px}
+.card-icon{padding:3px 8px;border-radius:4px;font-size:.7rem;font-weight:700;background:var(--surf2);border:1px solid var(--border);color:var(--muted)}
+.pay-submit-btn{width:100%;padding:16px;border-radius:50px;font-weight:700;font-size:1rem;border:none;cursor:pointer;transition:all .2s}
+.pay-submit-btn:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 6px 20px rgba(79,60,201,.35)}
+.pay-security{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.78rem;color:var(--muted);margin-top:14px}
+.pay-no-refund{text-align:center;font-size:.75rem;color:#E84393;font-weight:600;margin-top:10px}
+
+/* ── PDF DELIVERY PAGE ── */
+#pg-course{display:none;min-height:100vh;background:var(--bg)}
+#pg-course.active{display:block}
+.pdf-bar{padding:14px 32px;background:var(--surf);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;gap:12px;flex-wrap:wrap}
+.pdf-bar-logo{font-family:var(--ff-head);font-size:1.1rem;font-weight:800;color:var(--primary)}
+.pdf-bar-logo span{color:var(--accent)}
+.pdf-bar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pdf-plan-chip{font-size:.82rem;font-weight:700;padding:5px 12px;border-radius:20px}
+.pdf-dl-btn{display:inline-flex;align-items:center;gap:7px;padding:11px 24px;border-radius:50px;background:linear-gradient(135deg,var(--primary),var(--primary-l));color:#fff;font-weight:700;font-size:.92rem;border:none;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(79,60,201,.30)}
+.pdf-dl-btn:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 6px 20px rgba(79,60,201,.40)}
+.pdf-back-btn{padding:9px 18px;border-radius:50px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-weight:600;font-size:.82rem;cursor:pointer;transition:all .18s}
+.pdf-back-btn:hover{border-color:var(--primary);color:var(--primary)}
+/* Document styles */
+.course-doc{max-width:820px;margin:0 auto;padding:56px 32px 80px}
+.doc-cover{text-align:center;padding:72px 24px 60px;border-bottom:2px solid var(--border);margin-bottom:64px}
+.doc-cover-logo{font-family:var(--ff-head);font-size:2.4rem;font-weight:900;color:var(--primary);margin-bottom:12px}
+.doc-cover-logo span{color:var(--accent)}
+.doc-cover-title{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;margin-bottom:16px;color:var(--text)}
+.doc-cover-sub{font-size:1rem;color:var(--muted);margin-bottom:28px;max-width:460px;margin-left:auto;margin-right:auto}
+.doc-plan-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:50px;font-weight:700;font-size:.95rem;margin-bottom:32px}
+.doc-toc{text-align:left;background:var(--surf);border:1px solid var(--border);border-radius:var(--r);padding:28px 32px;max-width:480px;margin:0 auto}
+.doc-toc-title{font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:14px}
+.doc-toc-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:.9rem;color:var(--text)}
+.doc-toc-item:last-child{border-bottom:none}
+.doc-toc-num{width:24px;height:24px;border-radius:50%;background:var(--surf2);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;color:var(--primary)}
+/* Module section */
+.doc-module{margin-bottom:72px;padding-bottom:72px;border-bottom:1px solid var(--border)}
+.doc-module:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.doc-module-header{margin-bottom:32px}
+.doc-mod-tag-row{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.doc-mod-h1{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin-bottom:12px;color:var(--text)}
+.doc-mod-meta{display:flex;gap:16px;font-size:.82rem;color:var(--muted);font-weight:500;flex-wrap:wrap}
+.content-body{line-height:1.8;font-size:.97rem}
+.content-body h3{font-size:1.15rem;font-weight:700;margin:28px 0 12px;color:var(--primary)}
+.content-body p{margin-bottom:16px;color:var(--text)}
+.content-body strong{font-weight:600}
+.content-body ul,.content-body ol{padding-left:20px;margin-bottom:16px;color:var(--text)}
+.content-body li{margin-bottom:6px}
+.callout{padding:16px 20px;border-left:3px solid var(--accent);background:var(--acc-bg);border-radius:0 8px 8px 0;margin:20px 0;font-size:.92rem}
+.callout strong{color:var(--accent);display:block;margin-bottom:4px}
+.code-block{background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:16px;font-family:monospace;font-size:.85rem;line-height:1.7;margin:16px 0;overflow-x:auto;white-space:pre-wrap;color:var(--text)}
+.challenge-box{padding:20px;background:linear-gradient(135deg,rgba(79,60,201,.08),rgba(24,220,160,.06));border:1px solid var(--primary);border-radius:var(--r);margin:24px 0}
+.challenge-box h4{font-weight:700;color:var(--primary);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.challenge-box p{font-size:.9rem;color:var(--muted)}
+/* Download tip box */
+.pdf-tip{background:var(--surf);border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;margin-bottom:40px;display:flex;align-items:flex-start;gap:16px}
+.pdf-tip-icon{font-size:1.5rem;flex-shrink:0}
+.pdf-tip-text{font-size:.88rem;color:var(--muted);line-height:1.6}
+.pdf-tip-text strong{color:var(--text);display:block;margin-bottom:3px}
+
+/* ── PRINT STYLES ── */
+@media print{
+  .pdf-bar,.pdf-tip,#pg-landing,#pg-payment{display:none!important}
+  #pg-course{display:block!important;background:#fff}
+  .course-doc{padding:0;max-width:100%}
+  .doc-cover{padding:40px 0 32px}
+  .doc-module{page-break-before:always;margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .doc-module:first-child{page-break-before:avoid}
+  .code-block{white-space:pre-wrap;word-break:break-all}
+  .callout,.challenge-box{break-inside:avoid}
+  .content-body h3{break-after:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.anim-1{animation:fadeUp .6s .1s ease both}
+.anim-2{animation:fadeUp .6s .2s ease both}
+.anim-3{animation:fadeUp .6s .3s ease both}
+.anim-4{animation:fadeUp .6s .4s ease both}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-visual{display:none}
+  .features-grid,.test-grid,.pricing-grid{grid-template-columns:1fr}
+  .price-card.featured{transform:scale(1)}
+  .pay-grid{grid-template-columns:1fr}
+  .course-doc{padding:32px 18px 60px}
+}
+@media(max-width:640px){
+  .hero-stats{flex-wrap:wrap;gap:20px}
+  .pdf-bar{padding:12px 16px}
+  .course-doc{padding:24px 14px 48px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     LANDING PAGE
+═══════════════════════════════════════ -->
+<div id="pg-landing" class="page active">
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="container nav-inner">
+      <div class="logo">Claude<span>X</span></div>
+      <div class="nav-actions">
+        <button id="theme-btn" title="Toggle theme">🌙</button>
+        <button onclick="openAlreadyPaid()" style="background:none;border:1.5px solid rgba(150,130,255,.25);border-radius:50px;padding:8px 16px;font-size:.82rem;font-weight:600;color:rgba(200,190,255,.7);cursor:pointer;transition:all .18s" onmouseover="this.style.borderColor='var(--primary-l)';this.style.color='#fff'" onmouseout="this.style.borderColor='rgba(150,130,255,.25)';this.style.color='rgba(200,190,255,.7)'">Already paid?</button>
+        <a href="#pricing" class="btn btn-primary" style="padding:10px 22px;font-size:.88rem">Get Access →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow anim-1">
+          <span class="chip tag-accent">✦ 2026 Edition</span>
+          <span style="font-size:.82rem;color:var(--muted)">3,200+ students enrolled</span>
+        </div>
+        <h1 class="anim-2">Become a <em>Claude AI</em><br>Power User in<br>90 Days</h1>
+        <p class="anim-3">From your first prompt to advanced pipelines — the only text-based course that gets you thinking in Claude, not just typing at it.</p>
+        <div class="hero-btns anim-4">
+          <a href="#pricing" class="btn btn-primary">Choose Your Plan →</a>
+          <a href="#curriculum" class="btn btn-ghost">See Curriculum</a>
+        </div>
+        <div class="hero-stats anim-4">
+          <div class="stat-item"><div class="num">15</div><div class="lbl">Modules</div></div>
+          <div class="stat-item"><div class="num">97%</div><div class="lbl">Completion rate</div></div>
+          <div class="stat-item"><div class="num">4.9★</div><div class="lbl">Avg rating</div></div>
+          <div class="stat-item"><div class="num">∞</div><div class="lbl">Lifetime access</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="float-tag a">🧠 +100 XP earned!</div>
+        <div class="float-tag b">✓ Module 3 complete</div>
+        <div class="demo-window">
+          <div class="demo-titlebar">
+            <div class="demo-dot" style="background:#FF5F57"></div>
+            <div class="demo-dot" style="background:#FFBD2E"></div>
+            <div class="demo-dot" style="background:#28C840"></div>
+            <span class="demo-title">ClaudeX — Live Claude Chat</span>
+          </div>
+          <div class="demo-body" id="demo-body">
+            <div class="demo-msg user">
+              <div class="demo-label">You</div>
+              <div class="demo-bubble user-b">Help me write a launch email using the CRAFT framework</div>
+            </div>
+            <div class="demo-msg">
+              <div class="demo-label">Claude</div>
+              <div class="demo-bubble ai-b" id="demo-ai-text">Absolutely! CRAFT = <strong>C</strong>ontext, <strong>R</strong>ole, <strong>A</strong>ction, <strong>F</strong>ormat, <strong>T</strong>arget. Let me build this out...<span class="cursor"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="container trust-inner">
+      <div class="trust-item"><span class="trust-icon">📖</span> Text-only, no videos</div>
+      <div class="trust-item"><span class="trust-icon">🔒</span> One-time payment</div>
+      <div class="trust-item"><span class="trust-icon">♾️</span> Lifetime access</div>
+      <div class="trust-item"><span class="trust-icon">⚡</span> Start in 60 seconds</div>
+      <div class="trust-item"><span class="trust-icon">🏆</span> Certificate of completion</div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="container">
+      <div class="sec-header">
+        <span class="chip tag-accent" style="margin-bottom:12px">Why ClaudeX</span>
+        <h2>Everything most courses skip</h2>
+        <p>Not a prompt list. A mental model for thinking with Claude at every skill level.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">🧩</div>
+          <h3>The CRAFT Framework</h3>
+          <p>A 5-part prompt architecture that works for any task. You'll internalize it by M2 and use it forever.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📈</div>
+          <h3>Difficulty That Scales</h3>
+          <p>Spark gets guided walkthroughs. Surge adds real projects. Storm throws you ambiguous real-world problems.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🎯</div>
+          <h3>Quiz-Gated Progress</h3>
+          <p>Every module ends with a quiz. Pass 3 of 4 questions to unlock the next one. No skipping — no gaps.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">⚙️</div>
+          <h3>API & Agent Design</h3>
+          <p>Storm students go deep: build Claude-powered tools, design agentic pipelines, and ship real products.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🏅</div>
+          <h3>XP & Certification</h3>
+          <p>Earn XP with each module. Complete the final challenge to unlock your Elite Claude Practitioner badge.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🔄</div>
+          <h3>Built to Come Back</h3>
+          <p>Reference cards, challenge archives, and a growing module library keep this useful long after you finish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <section class="curriculum" id="curriculum">
+    <div class="container">
+      <div class="sec-header">
+        <span class="chip tag-accent" style="margin-bottom:12px">Curriculum</span>
+        <h2>15 Modules. One mastery path.</h2>
+        <p>From zero to elite. Content unlocks based on your plan.</p>
+      </div>
+      <div class="curr-tabs">
+        <button class="curr-tab active" onclick="showTier('all')">All Modules</button>
+        <button class="curr-tab" onclick="showTier('spark')">🚀 Starter</button>
+        <button class="curr-tab" onclick="showTier('surge')">⭐ Complete</button>
+        <button class="curr-tab" onclick="showTier('storm')">💎 Pro</button>
+      </div>
+      <div class="curr-modules" id="curr-modules"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="sec-header">
+        <span class="chip tag-accent" style="margin-bottom:12px">Reviews</span>
+        <h2>They came back — every day</h2>
+        <p>Real students, real results. No fluff.</p>
+      </div>
+      <div class="test-grid">
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-quote">"By Module 3 I was prompting circles around my whole team. The CRAFT framework alone is worth 10x the price."</p>
+          <div class="test-author">
+            <div class="test-avatar" style="background:#4F3CC9">SM</div>
+            <div><div class="test-name">Sarah M.</div><div class="test-role">Product Manager · Complete plan</div></div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-quote">"The quizzes kept me honest. I thought I understood context windows until the quiz humbled me. Loved it."</p>
+          <div class="test-author">
+            <div class="test-avatar" style="background:#18DCA0;color:#0E0B1C">JK</div>
+            <div><div class="test-name">James K.</div><div class="test-role">Freelancer · Starter plan</div></div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-quote">"Module 12 on agent design is the best practical content on Claude I've found anywhere. Storm is absolutely worth it."</p>
+          <div class="test-author">
+            <div class="test-avatar" style="background:#E84393">AO</div>
+            <div><div class="test-name">Amara O.</div><div class="test-role">Engineer · Pro plan</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="sec-header">
+        <span class="chip tag-accent" style="margin-bottom:12px">Pricing</span>
+        <h2>One payment. Yours forever.</h2>
+        <p>No subscriptions. No refunds. Pick your level and start today.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card" onclick="selectPlan('spark')">
+          <div class="price-plan" style="color:var(--spark)">Starter</div>
+          <div class="price-tier-label">Beginner · Modules 1–3 · Lifetime access</div>
+          <div class="price-amount">
+            <span class="price-dollar">$</span><span class="price-num">47</span>
+            <span style="font-size:.85rem;color:var(--muted);text-decoration:line-through;margin-left:6px;align-self:center">$67</span>
+          </div>
+          <div class="price-once">one-time payment · no refunds</div>
+          <ul class="price-list">
+            <li>3 guided beginner modules</li>
+            <li>The Claude Mindset</li>
+            <li>CRAFT Framework mastery</li>
+            <li>Conversation Architecture</li>
+            <li>300 XP total available</li>
+            <li>Lifetime access</li>
+          </ul>
+          <button class="price-btn" style="background:var(--spark);color:#0E0B1C">Get Starter →</button>
+        </div>
+        <div class="price-card featured" onclick="selectPlan('surge')">
+          <div class="price-badge">⭐ Most Popular</div>
+          <div class="price-plan" style="color:var(--surge)">Complete</div>
+          <div class="price-tier-label">Full Course · All 15 Modules</div>
+          <div class="price-amount">
+            <span class="price-dollar">$</span><span class="price-num">97</span>
+            <span style="font-size:.85rem;color:var(--muted);text-decoration:line-through;margin-left:6px;align-self:center">$147</span>
+          </div>
+          <div class="price-once">one-time payment · no refunds</div>
+          <ul class="price-list">
+            <li>All 15 modules — full curriculum</li>
+            <li>Advanced prompting & API fundamentals</li>
+            <li>Agent & pipeline design</li>
+            <li>Prompt templates library</li>
+            <li>Community access</li>
+            <li>2,250 XP · completion certificate</li>
+          </ul>
+          <button class="price-btn" style="background:var(--surge);color:#fff">Get Complete →</button>
+        </div>
+        <div class="price-card" onclick="selectPlan('storm')">
+          <div class="price-plan" style="color:var(--storm)">Pro</div>
+          <div class="price-tier-label">Expert · Everything + Live Support</div>
+          <div class="price-amount">
+            <span class="price-dollar">$</span><span class="price-num">197</span>
+            <span style="font-size:.85rem;color:var(--muted);text-decoration:line-through;margin-left:6px;align-self:center">$297</span>
+          </div>
+          <div class="price-once">one-time payment · no refunds</div>
+          <ul class="price-list">
+            <li>Everything in Complete</li>
+            <li>Monthly live Q&A sessions</li>
+            <li>Priority community support</li>
+            <li>Elite certification + badge</li>
+            <li>Future module updates free</li>
+            <li>2,250 XP + Pro credential</li>
+          </ul>
+          <button class="price-btn" style="background:var(--storm);color:#fff">Get Pro →</button>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:20px">
+        <span class="refund-warning">✦ Every enrollment is a covenant with your future self — all sales are final</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="container">
+      <div class="sec-header">
+        <h2>Questions</h2>
+        <p>The ones everyone actually asks.</p>
+      </div>
+      <div class="faq-list" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="logo">Claude<span style="color:var(--accent)">X</span></div>
+      <p style="color:var(--muted);font-size:.85rem;margin-top:6px">The Claude AI mastery course. Text-only. One payment.</p>
+      <div class="footer-links">
+        <a href="#curriculum">Curriculum</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq-list">FAQ</a>
+      </div>
+      <div class="footer-legal">© 2026 ClaudeX. Not affiliated with Anthropic.</div>
+      <div><span class="refund-warning">⚠️ No refunds — all purchases are final</span></div>
+    </div>
+  </footer>
+
+</div><!-- /pg-landing -->
+
+
+<!-- ══════════════════════════════════════
+     ALREADY PAID MODAL
+═══════════════════════════════════════ -->
+<div id="already-paid-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:16px">
+  <div style="background:var(--surf);border-radius:var(--r);padding:36px 32px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative">
+    <button onclick="closeAlreadyPaid()" style="position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--muted)">✕</button>
+    <div style="text-align:center;margin-bottom:28px">
+      <div style="font-size:2rem;margin-bottom:8px">✅</div>
+      <div style="font-family:var(--ff-head);font-size:1.25rem;font-weight:800;margin-bottom:6px">Access Your Course</div>
+      <p style="font-size:.88rem;color:var(--muted)">Select the plan you purchased and we'll open your PDF right away.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px" id="ap-plan-list"></div>
+    <div style="margin-top:20px;padding:12px 14px;background:var(--surf2);border-radius:8px;font-size:.78rem;color:var(--muted);text-align:center">
+      Didn't pay yet? <a href="#pricing" onclick="closeAlreadyPaid();goTo('landing')" style="color:var(--primary);font-weight:600">Choose a plan →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAYMENT PAGE
+═══════════════════════════════════════ -->
+<div id="pg-payment" class="page">
+  <div class="container" style="padding-top:40px">
+    <button class="pay-back" onclick="goTo('landing')"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12L4 7l5-5"/></svg> Back to plans</button>
+    <div class="pay-grid">
+
+      <!-- Order Summary -->
+      <div class="order-card card">
+        <h3 style="margin-bottom:20px;font-size:1.1rem">Order Summary</h3>
+        <div class="order-plan-badge">
+          <div class="order-plan-dot" id="pay-dot"></div>
+          <div>
+            <div class="order-plan-name" id="pay-plan-name"></div>
+            <div class="order-plan-sub" id="pay-plan-sub"></div>
+          </div>
+        </div>
+        <div class="order-line"><span>Course access</span><span id="pay-price-line"></span></div>
+        <div class="order-line"><span>Tax</span><span>$0.00</span></div>
+        <div class="order-line total"><span>Total</span><span id="pay-total"></span></div>
+        <div class="order-line no-refund">⚠️ This purchase is non-refundable</div>
+        <div style="margin-top:20px;padding:14px;background:var(--acc-bg);border-radius:8px;font-size:.83rem;color:var(--muted)">
+          <strong style="color:var(--accent);display:block;margin-bottom:4px">✓ What you get</strong>
+          <span id="pay-includes"></span>
+        </div>
+      </div>
+
+      <!-- Payment -->
+      <div class="pay-form-card card">
+        <div class="form-title">Complete your purchase</div>
+
+        <!-- Payment coming soon placeholder -->
+        <div style="text-align:center;padding:32px 20px">
+          <div style="font-size:2.6rem;margin-bottom:14px">🔐</div>
+          <div style="font-family:var(--ff-head);font-size:1.15rem;font-weight:700;margin-bottom:8px">Payment link coming soon</div>
+          <div style="font-size:.9rem;color:var(--muted);line-height:1.6;max-width:300px;margin:0 auto">
+            We're setting up secure checkout. Check back shortly — your spot at <strong style="color:var(--text)" id="pay-btn-price2"></strong> is reserved.
+          </div>
+        </div>
+
+        <div style="background:var(--surf2);border-radius:10px;padding:16px 18px;font-size:.84rem;color:var(--muted);line-height:1.65;margin-top:8px">
+          <strong style="color:var(--text);display:block;margin-bottom:4px">✓ What happens after payment</strong>
+          You'll receive an email with your personal course unlock link within minutes of purchase.
+        </div>
+
+        <div class="pay-security" style="margin-top:18px">🔒 Payments will be processed securely</div>
+        <div class="pay-no-refund">✦ Every enrollment is a covenant with your future self — all sales are final</div>
+        <div style="text-align:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+          <button onclick="unlockPlan(state.plan)" style="background:none;border:none;color:var(--primary);font-weight:600;font-size:.85rem;cursor:pointer;text-decoration:underline">
+            ✓ I already paid — give me my course
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /pg-payment -->
+
+
+<!-- ══════════════════════════════════════
+     COURSE DASHBOARD
+═══════════════════════════════════════ -->
+<div id="pg-course" class="page">
+
+  <!-- TOP BAR (hidden on print) -->
+  <div class="pdf-bar">
+    <div class="pdf-bar-logo">Claude<span>X</span></div>
+    <div class="pdf-bar-right">
+      <div class="pdf-plan-chip" id="pdf-plan-chip"></div>
+      <button class="pdf-dl-btn" onclick="window.print()">⬇ Save as PDF</button>
+      <button class="pdf-back-btn" onclick="goTo('landing')">← Back</button>
+    </div>
+  </div>
+
+  <!-- COURSE DOCUMENT -->
+  <div class="course-doc" id="course-doc">
+    <!-- rendered by renderDocument() -->
+  </div>
+
+</div><!-- /pg-course -->
+
+
+<script>
+/* ════════════════════════════════════════
+   DATA
+════════════════════════════════════════ */
+// ── PAYMENT LINKS: add your payment URLs here when ready ──
+// e.g. Gumroad, Stripe, or any other processor
+const PAYMENT_LINKS = {
+  spark: '',   // $47 Starter — add link here
+  surge: '',   // $97 Complete — add link here
+  storm: ''    // $197 Pro — add link here
+};
+
+const PLANS = {
+  spark: { name:'Starter', emoji:'🚀', price:47, origPrice:67, label:'Beginner', moduleCount:3, color:'#18DCA0', maxXP:300 },
+  surge: { name:'Complete', emoji:'⭐', price:97, origPrice:147, label:'Full Course', moduleCount:15, color:'#4F3CC9', maxXP:2250 },
+  storm: { name:'Pro', emoji:'💎', price:197, origPrice:297, label:'Expert', moduleCount:15, color:'#E84393', maxXP:2250 }
+};
+
+const MODULES = [
+  {
+    id:'m1', num:1, tier:'spark', title:'The Claude Mindset', xp:100, time:'15 min',
+    content:`
+<h3>What makes Claude different</h3>
+<p>Most people treat Claude like a search engine with better grammar. That's leaving 90% of the value on the table. Claude is a collaborative thinking partner — it holds context, reasons across a conversation, and adapts to how you communicate.</p>
+<p>The first thing to understand: <strong>Claude responds to the quality of your thinking, not just your words.</strong> A vague prompt gets a generic answer. A prompt that shows you've thought through your goal, audience, and constraints gets a precise, useful response.</p>
+<div class="callout"><strong>💡 Key Insight</strong>Claude doesn't fill blanks — it mirrors your intent. The clearer your intent, the better the output.</div>
+<h3>The conversation memory model</h3>
+<p>Every message you send builds on the full conversation history. Claude can reference what you said three exchanges ago. This means:</p>
+<ul>
+  <li>You can build on previous answers without repeating yourself</li>
+  <li>You can correct course mid-conversation ("Actually, make that more formal")</li>
+  <li>You can set up rules at the start that apply to the whole session</li>
+</ul>
+<h3>Calibration: the hidden skill</h3>
+<p>The best Claude users spend the first 1-2 exchanges calibrating the conversation — telling Claude who they are, what they're working on, and what "good" looks like for their use case. This one habit separates advanced users from beginners.</p>
+<div class="challenge-box"><h4>🎯 Your First Challenge</h4><p>Open Claude. In your first message, tell it your role, your current project, and one constraint you're working within. Notice how every subsequent response becomes more targeted.</p></div>
+    `,
+    quiz:[
+      { q:"What separates advanced Claude users from beginners?", opts:["Longer prompts","Calibrating the conversation early","Using more technical vocabulary","Asking multiple questions at once"], correct:1 },
+      { q:"Claude's responses are primarily shaped by:", opts:["How many words you use","The quality and clarity of your intent","The topic you're asking about","Whether you use bullet points"], correct:1 },
+      { q:"What does 'conversation memory' allow you to do?", opts:["Access previous Claude sessions","Build on earlier exchanges in the same chat","Ask Claude to remember across days","Skip writing context"], correct:1 },
+      { q:"The right mindset for using Claude is treating it as:", opts:["A dictionary","A search engine","A collaborative thinking partner","A code-only tool"], correct:2 }
+    ]
+  },
+  {
+    id:'m2', num:2, tier:'spark', title:'The CRAFT Framework', xp:100, time:'20 min',
+    content:`
+<h3>Your universal prompt architecture</h3>
+<p>Forget prompt "hacks" and one-liners. CRAFT is a structured approach that works across every task — writing, coding, analysis, strategy. Once you internalize it, you'll never write a weak prompt again.</p>
+<div class="callout"><strong>📐 CRAFT =</strong> <strong>C</strong>ontext · <strong>R</strong>ole · <strong>A</strong>ction · <strong>F</strong>ormat · <strong>T</strong>arget</div>
+<h3>Breaking down each element</h3>
+<p><strong>C — Context:</strong> What situation are you in? What background does Claude need? ("I'm launching a SaaS product next week to 200 beta users...")</p>
+<p><strong>R — Role:</strong> Who should Claude be? A specialist? A peer? An editor? ("Act as a B2B copywriter who specializes in SaaS launch emails...")</p>
+<p><strong>A — Action:</strong> What exactly do you want it to do? Be specific. ("Write a 3-paragraph announcement email...")</p>
+<p><strong>F — Format:</strong> How should the output look? ("...in plain text, no headers, conversational tone, under 200 words.")</p>
+<p><strong>T — Target:</strong> Who is the end reader or user? ("...for technical founders who are skeptical of marketing language.")</p>
+<h3>CRAFT in practice</h3>
+<div class="code-block">Context: I'm a solo developer launching a SaaS tool for legal teams.
+Role: Act as a SaaS copywriter who writes for technical buyers.
+Action: Write a launch announcement email.
+Format: 3 short paragraphs, plain text, no bullet points, under 180 words.
+Target: In-house lawyers at mid-size firms who distrust hype.</div>
+<p>Compare that to: "Write me a launch email." The gap in output quality is enormous.</p>
+<h3>When to use ALL 5 elements vs. fewer</h3>
+<p>Not every prompt needs all five. Quick factual questions skip Role and Format. But for any creative, professional, or technical task, the more of CRAFT you supply, the better your result. Start by always including C, A, and T. Add R and F when the output style matters.</p>
+    `,
+    quiz:[
+      { q:"In CRAFT, the 'F' stands for:", opts:["Feedback","Format","Frequency","Function"], correct:1 },
+      { q:"Which elements of CRAFT are most important for quick factual questions?", opts:["R and F","A and T","C and A","All five equally"], correct:2 },
+      { q:"What does 'Role' in CRAFT specify?", opts:["What topic to write about","Who Claude should behave as","The target audience","The output length"], correct:1 },
+      { q:"The main benefit of the CRAFT framework is:", opts:["Shorter prompts","Consistent, high-quality outputs across any task","Faster Claude responses","Using fewer tokens"], correct:1 }
+    ]
+  },
+  {
+    id:'m3', num:3, tier:'spark', title:'Conversation Architecture', xp:100, time:'20 min',
+    content:`
+<h3>Designing a session, not just a message</h3>
+<p>Amateur users send one message and hope for the best. Expert users architect entire conversations. This means thinking about what information Claude needs, in what order, and building toward the output you want across multiple exchanges.</p>
+<h3>The 3-phase structure</h3>
+<p><strong>Phase 1 — Set the stage:</strong> Establish context, role, constraints. This is your calibration step. It takes 30 seconds and shapes everything that follows.</p>
+<p><strong>Phase 2 — Iterate:</strong> Ask, refine, extend. Don't accept the first output as final. Use follow-ups like: "Make the tone warmer," "Add a counterargument to paragraph 2," or "Give me three alternatives for the headline."</p>
+<p><strong>Phase 3 — Extract and finalize:</strong> Ask Claude to consolidate, format, or summarize the best version. "Now compile the strongest version using the best elements of what we've discussed."</p>
+<div class="callout"><strong>⚡ Power Move</strong>Open every important session with: "For this conversation, I'm [role]. We're working on [project]. My constraints are [X]. Always [Y]." You've just programmed Claude for the whole session.</div>
+<h3>Handling context window limits</h3>
+<p>For very long sessions, Claude can lose track of early context. Techniques to manage this:</p>
+<ul>
+  <li><strong>Summarize mid-session:</strong> "Summarize the key decisions we've made so far." Paste that summary into a new session when needed.</li>
+  <li><strong>Anchor with reminders:</strong> "Remembering that we decided X, now help me with Y."</li>
+  <li><strong>Use documents:</strong> For long projects, paste the full document into each relevant message rather than relying on conversation history.</li>
+</ul>
+    `,
+    quiz:[
+      { q:"What is the recommended first phase of a conversation session?", opts:["Ask the main question","Generate multiple outputs","Set context and constraints","Review previous sessions"], correct:2 },
+      { q:"When you lose important context in a long conversation, the best approach is:", opts:["Start a new chat from scratch","Ask Claude to try harder","Summarize key points and continue","Repeat your original prompt"], correct:2 },
+      { q:"Expert users treat Claude sessions as:", opts:["Single message exchanges","Designed multi-phase conversations","Quick question-answer pairs","One-time transactions"], correct:1 },
+      { q:"What does 'Phase 3 — Extract and finalize' involve?", opts:["Deleting bad outputs","Asking Claude to consolidate the best version","Starting over","Adding more context"], correct:1 }
+    ]
+  },
+  {
+    id:'m4', num:4, tier:'spark', title:'Claude for Daily Work', xp:100, time:'25 min',
+    content:`
+<h3>The 8 daily use cases that pay back immediately</h3>
+<p>This module is purely practical. Eight workflows you can start using today, with example prompts for each.</p>
+<h3>1. Email & communication</h3>
+<p>Paste a draft email, add: "Revise this to sound more direct and professional. Cut anything that doesn't serve the reader." Claude will cut your word count and sharpen your message every time.</p>
+<h3>2. Research synthesis</h3>
+<p>Paste multiple articles or data points and ask: "Extract the key themes and contradictions across these sources, and tell me what's uncertain." Far faster than reading everything yourself.</p>
+<h3>3. Meeting prep</h3>
+<p>"I have a meeting with [type of person] about [topic]. Give me the 5 questions most likely to create friction and how I should prepare to address them."</p>
+<h3>4. First drafts</h3>
+<p>Never start from a blank page. Describe what you need. Get a rough draft. Then iterate. Even a mediocre first draft from Claude is faster to improve than writing from zero.</p>
+<h3>5. Summarization</h3>
+<p>Paste any long document and specify what you need: "Summarize in 5 bullets for an exec. Focus only on decisions and risks." The format instruction is critical here.</p>
+<div class="callout"><strong>💡 The Format Trick</strong>Adding "Format: [specific format]" to any request dramatically improves how usable the output is. "Format: Slack message, under 100 words, casual tone" turns any output into something you can send immediately.</div>
+<h3>6. Decision analysis</h3>
+<p>"I'm deciding between [A] and [B]. Here's what I know: [info]. What am I not considering? What's the strongest argument against my current preference?"</p>
+<h3>7. Editing and critique</h3>
+<p>"Read this as a skeptical editor. Tell me the 3 weakest points and suggest how to fix each one." This is Claude at its most valuable — honest critique, on demand.</p>
+<h3>8. Learning acceleration</h3>
+<p>"Explain [concept] as if I understand [adjacent concept] but am new to this one. Use a concrete example from [my field]." Personalized teaching at the exact level you need.</p>
+    `,
+    quiz:[
+      { q:"What instruction transforms any Claude output into something immediately usable?", opts:["Make it longer","Add a format specification","Ask for a list","Request a summary"], correct:1 },
+      { q:"For honest critique, the best framing is:", opts:["'Tell me what's good'","'Read this as a skeptical editor and find weaknesses'","'Improve this'","'Rewrite this'"], correct:1 },
+      { q:"When using Claude for research synthesis, you should:", opts:["Ask one question at a time","Let Claude search the web","Paste multiple sources and request extraction of themes and contradictions","Trust the first answer"], correct:2 },
+      { q:"The best way to avoid starting from a blank page is:", opts:["Wait for inspiration","Use Claude to generate a rough first draft and then iterate","Ask Claude to write the final version immediately","Write the outline yourself first always"], correct:1 }
+    ]
+  },
+  {
+    id:'m5', num:5, tier:'spark', title:'Your 30-Day Practice Challenge', xp:100, time:'15 min',
+    content:`
+<h3>Mastery is built through reps, not reading</h3>
+<p>You've now completed the Spark curriculum. You understand the Claude mindset, the CRAFT framework, conversation architecture, and daily use cases. But reading about prompting isn't prompting. This module is your accountability system.</p>
+<h3>The 30-Day ClaudeX Challenge</h3>
+<p>One prompt per day, in a category that rotates weekly. The goal isn't perfection — it's building the habit of thinking before you type.</p>
+<p><strong>Week 1 — Calibration week:</strong> Every day, open a new conversation with a full CRAFT-structured prompt. Focus on the opening calibration message. Track whether each session felt "in sync."</p>
+<p><strong>Week 2 — Iteration week:</strong> Every day, take an output you got from Claude and improve it using at least 3 follow-up instructions. Don't accept the first answer. Learn to direct, not just ask.</p>
+<p><strong>Week 3 — Format mastery:</strong> Every day, get the same piece of content in 3 different formats. A summary, a bullet list, and a narrative paragraph. Notice how format changes your thinking about the content.</p>
+<p><strong>Week 4 — Real projects:</strong> Apply everything to a real thing you're working on. Not practice prompts — your actual work. Track time saved vs. a week ago.</p>
+<div class="callout"><strong>🏅 Spark Certified</strong>Completing this challenge and passing all module quizzes earns your Spark Completion Certificate. Download it from your dashboard after finishing this quiz.</div>
+<h3>What comes next?</h3>
+<p>If you're on the Surge or Storm plan, continue to Module 6 where we get into advanced prompt architecture, multi-step reasoning, and Claude's hidden capabilities that most users never discover.</p>
+<p>If you're on Spark and want more — upgrading is always an option. The skills compound. The jump from Spark to Surge is where most students say things "clicked" for them.</p>
+    `,
+    quiz:[
+      { q:"What is the purpose of Week 2 in the 30-Day Challenge?", opts:["Learning new frameworks","Practicing iteration — improving outputs with follow-up instructions","Reading more content","Memorizing CRAFT"], correct:1 },
+      { q:"The 30-Day Challenge's main goal is:", opts:["Mastering all 5 CRAFT elements perfectly","Building the daily habit of intentional prompting","Completing every module quickly","Learning advanced API usage"], correct:1 },
+      { q:"In Week 4, you should apply Claude to:", opts:["Practice exercises only","Theory questions","Real projects you're actually working on","Someone else's tasks"], correct:2 },
+      { q:"Mastery in Claude usage is primarily built through:", opts:["Reading about prompts","Watching tutorials","Consistent daily practice","Memorizing techniques"], correct:2 }
+    ]
+  },
+  {
+    id:'m6', num:6, tier:'surge', title:'Advanced Prompt Architecture', xp:150, time:'25 min',
+    content:`
+<h3>Beyond CRAFT: multi-step reasoning</h3>
+<p>CRAFT handles single-task prompts beautifully. But what about complex, multi-step problems? This is where advanced prompt architecture comes in — structuring prompts that guide Claude through a reasoning process, not just a generation task.</p>
+<h3>Chain-of-thought prompting</h3>
+<p>Explicitly asking Claude to reason step-by-step before giving an answer dramatically improves accuracy on complex tasks. Add: "Before answering, think through this step by step" or "Walk me through your reasoning before giving your conclusion."</p>
+<div class="code-block">I need to decide whether to hire a contractor or a full-time employee
+for a 6-month project. Budget is $40k. Project involves React development.
+
+Before recommending, reason through:
+1. True cost comparison (including benefits, overhead, management time)
+2. Risk profile of each option
+3. What happens if the project extends
+
+Then give your recommendation with confidence level.</div>
+<h3>Decomposition prompting</h3>
+<p>Break big, vague requests into explicit sub-tasks. Don't ask "write a marketing strategy." Ask Claude to first identify your competitive position, then define your ICP, then suggest channels, then build a 90-day plan — in that sequence.</p>
+<h3>Constraint stacking</h3>
+<p>Layer multiple constraints to force Claude toward exactly the output you need. Positive constraints ("include X") combined with negative constraints ("avoid Y") create a tight specification.</p>
+<div class="code-block">Write a product description.
+INCLUDE: specific feature names, a concrete use case, social proof signal.
+AVOID: superlatives ("best", "amazing"), passive voice, jargon.
+TONE: confident but not salesy. Like a knowledgeable friend explaining.
+LENGTH: 90-120 words.</div>
+<div class="challenge-box"><h4>🎯 Surge Challenge</h4><p>Pick a real decision you're facing. Write a decomposition prompt that asks Claude to reason through it in at least 4 explicit steps before concluding. Compare the output to a single-question approach on the same topic.</p></div>
+    `,
+    quiz:[
+      { q:"Chain-of-thought prompting works by:", opts:["Using longer prompts","Asking Claude to reason step by step before answering","Providing more examples","Switching to a different model"], correct:1 },
+      { q:"Constraint stacking combines:", opts:["Multiple questions in one prompt","Positive and negative constraints to tightly specify output","Different CRAFT elements","System and user prompts"], correct:1 },
+      { q:"Decomposition prompting is most useful for:", opts:["Quick factual questions","Simple rewrites","Complex multi-step problems requiring structured reasoning","Short creative tasks"], correct:2 },
+      { q:"Adding 'walk me through your reasoning before giving your conclusion' is an example of:", opts:["Format instruction","Role assignment","Chain-of-thought prompting","Context setting"], correct:2 }
+    ]
+  },
+  {
+    id:'m7', num:7, tier:'surge', title:'Claude for Code & Debugging', xp:150, time:'30 min',
+    content:`
+<h3>Claude as your pair programmer</h3>
+<p>Claude doesn't just write code — it explains, debugs, refactors, tests, and documents. Used well, it compresses hours of dev work into minutes. But there's a wrong way to use it for code that most people fall into.</p>
+<h3>The wrong way: "write me a function that..."</h3>
+<p>Vague code requests produce generic, often wrong code. You end up spending more time fixing it than if you'd written it yourself.</p>
+<h3>The right way: specify everything</h3>
+<div class="code-block">Language: Python 3.11
+Task: Parse a CSV file of customer transactions and return a dict
+where keys are customer IDs and values are lists of transaction dicts.
+Constraints:
+- Handle missing fields gracefully (use None, don't crash)
+- File may have 50k+ rows — memory efficiency matters
+- Include type hints
+- Add docstring with example input/output
+Error handling: raise ValueError with descriptive message if CSV has no 'customer_id' column</div>
+<h3>Debugging workflow</h3>
+<p>Paste the full error, the relevant code, and what you expected to happen. Then add: "Explain the root cause first, then suggest a fix. Also tell me if there's a deeper design issue I should be aware of."</p>
+<h3>Refactoring for production</h3>
+<p>Paste working code and ask: "Refactor this for production readiness. Identify: security issues, performance bottlenecks, missing error handling, and readability improvements. Explain each change."</p>
+<div class="callout"><strong>💡 Test generation</strong>"Write pytest unit tests for this function. Cover the happy path, 3 edge cases, and one case that should raise an exception."</div>
+    `,
+    quiz:[
+      { q:"The most common mistake when using Claude for code is:", opts:["Specifying too many constraints","Using vague, underspecified requests","Asking for type hints","Requesting docstrings"], correct:1 },
+      { q:"When debugging, you should paste:", opts:["Only the error message","Only the code","The error, the relevant code, and what you expected","Just what you tried"], correct:2 },
+      { q:"For production-ready refactoring, ask Claude to identify:", opts:["Shorter variable names","Security issues, performance bottlenecks, missing error handling, and readability","Different algorithms only","Just comments"], correct:1 },
+      { q:"Specifying memory constraints in a code prompt helps Claude:", opts:["Write faster code","Generate correct syntax","Choose appropriate algorithms and data structures","Add more comments"], correct:2 }
+    ]
+  },
+  {
+    id:'m8', num:8, tier:'surge', title:'Persona & Role Engineering', xp:150, time:'25 min',
+    content:`
+<h3>The 'R' in CRAFT, mastered</h3>
+<p>You've used Role in CRAFT. Now let's go deep. A well-designed persona doesn't just change Claude's tone — it changes its decision-making, its default assumptions, and the depth of expertise it draws on.</p>
+<h3>Shallow roles vs. deep roles</h3>
+<p><strong>Shallow:</strong> "Act as a lawyer." → Gives you generic legal-sounding advice.</p>
+<p><strong>Deep:</strong> "Act as a senior M&A attorney with 20 years at a BigLaw firm, specializing in tech acquisitions. You're skeptical, you identify risk before opportunity, and you always flag when a client needs formal legal counsel." → Now you have a specific, useful advisor.</p>
+<h3>Building a persistent advisor</h3>
+<p>At the start of a long conversation, give Claude a detailed persona that includes: expertise level, personality traits, communication style, biases, and what they prioritize. This persona holds for the entire session.</p>
+<div class="code-block">For this conversation, you are "Alex" — a former YC partner who evaluates
+early-stage startups. Alex:
+- Asks hard questions about unit economics before complimenting ideas
+- Cares deeply about founder motivation and coachability
+- Has a bias for B2B SaaS with clear ROI
+- Communicates bluntly — no softening language
+- Always ends feedback with one specific thing to fix first
+
+Respond in character throughout our conversation.</div>
+<h3>Audience-side roles</h3>
+<p>You can also ask Claude to evaluate your work AS a specific type of reader: "Read this as a skeptical CFO who doesn't trust marketing projections. What kills the deal for you?" Perspective-taking from a specific character unlocks different feedback than generic critique.</p>
+    `,
+    quiz:[
+      { q:"What makes a 'deep role' different from a 'shallow role'?", opts:["More words","Specific expertise, personality traits, biases, and priorities","A real person's name","A fictional character"], correct:1 },
+      { q:"A persistent advisor persona established at the start of a conversation:", opts:["Resets after each message","Only works for one message","Holds for the entire session","Requires repetition to maintain"], correct:2 },
+      { q:"Asking Claude to read your work AS a specific type of reader helps you get:", opts:["Shorter feedback","Perspective-specific critique different from generic review","Faster output","More positive feedback"], correct:1 },
+      { q:"The 'R' in CRAFT stands for:", opts:["Result","Research","Role","Review"], correct:2 }
+    ]
+  },
+  {
+    id:'m9', num:9, tier:'surge', title:'Business Workflow Automation', xp:150, time:'30 min',
+    content:`
+<h3>Claude as a workflow engine</h3>
+<p>Most Claude users think task by task. Advanced users build workflows — sequences of Claude interactions that transform raw inputs into polished outputs, repeatedly, reliably.</p>
+<h3>The workflow template pattern</h3>
+<p>Create a master prompt template with [PLACEHOLDERS] for inputs that change. Save it. Reuse it. A well-built template turns a 20-minute task into a 2-minute one.</p>
+<div class="code-block">WEEKLY REPORT GENERATOR
+Role: You are a business analyst who writes clear executive updates.
+Context: Company is [COMPANY]. Report period is [WEEK OF].
+Data: [PASTE METRICS HERE]
+Action: Write a weekly business update covering: key wins, concerns,
+and the single most important number.
+Format: 3 sections with headers. Total length under 250 words.
+Tone: Direct, factual, no jargon.
+Target: Exec team who skims. Lead with what matters most.</div>
+<h3>The review pipeline</h3>
+<p>Chain Claude prompts in a pipeline: Draft → Critique → Revise → Polish. Use a separate Claude message for each stage, feeding the output of one into the next. You get work that's been through a structured editorial process, not just a single-pass generation.</p>
+<h3>Building an SOP assistant</h3>
+<p>Paste your standard operating procedure for any process and ask Claude to: identify gaps, generate a checklist, and create an FAQ for the 10 most likely questions from someone following the SOP for the first time. Repeat for every process in your business.</p>
+<div class="challenge-box"><h4>🎯 Surge Challenge</h4><p>Map one recurring task in your work that involves writing or analysis. Design a CRAFT-structured template with at least 3 placeholders. Run it 3 times on different inputs. Measure the time saved.</p></div>
+    `,
+    quiz:[
+      { q:"What distinguishes a workflow approach from task-by-task Claude usage?", opts:["Using more tokens","Repeatable sequences of interactions that transform inputs to outputs","Only using one prompt","Asking broader questions"], correct:1 },
+      { q:"A [PLACEHOLDER] in a workflow template serves to:", opts:["Mark optional content","Flag errors","Allow the same template to accept different inputs","Indicate line breaks"], correct:2 },
+      { q:"The review pipeline (Draft → Critique → Revise → Polish) produces:", opts:["Output identical to a single prompt","Work equivalent to a structured editorial process","Slower results with no quality gain","Random variations"], correct:1 },
+      { q:"What's the first step in building an SOP assistant?", opts:["Ask Claude to generate a new SOP","Paste your existing SOP and ask Claude to identify gaps and generate a checklist","Create a template","Ask for best practices"], correct:1 }
+    ]
+  },
+  {
+    id:'m10', num:10, tier:'surge', title:'The Pro Toolkit', xp:150, time:'20 min',
+    content:`
+<h3>10 techniques that separate pros from power users</h3>
+<p>These are the techniques that feel small but compound significantly. You've probably heard of some. The goal of this module is to make sure you actually use all of them.</p>
+<h3>1. The "yes, and" opener</h3>
+<p>When you want Claude to build on its own output without starting over: "Yes, and..." followed by what to add. Claude treats this as collaborative riffing, not a new request.</p>
+<h3>2. Steelman before critique</h3>
+<p>"Steelman my idea before critiquing it." Forces Claude to genuinely engage with the best version of your thinking before poking holes. You'll get more honest feedback and the strongest counterarguments.</p>
+<h3>3. Red teaming</h3>
+<p>"Act as someone who wants this plan to fail. Find every vulnerability." Then fix the vulnerabilities you find. Ships more robust work.</p>
+<h3>4. Socratic mode</h3>
+<p>"Don't answer. Ask me questions until you understand my problem well enough to give a truly useful response." Claude interviews you. You end up with a much better-specified problem.</p>
+<h3>5. The "I'll do X, you do Y" split</h3>
+<p>Clearly divide labor: "I'll provide the data, you provide the analysis. I'll write the draft, you provide the critique. I'll define the problem, you generate solutions." Makes collaboration explicit.</p>
+<div class="callout"><strong>⚡ Techniques 6-10</strong> constraint relaxing, persona layering, the "one more thing" habit, reverse prompting (ask Claude to write the ideal prompt for your goal), and anchor-then-adjust (get a first pass, then give targeted feedback).</div>
+<p>Each technique takes 5 minutes to practice once. Do that, and they'll be automatic within a week.</p>
+    `,
+    quiz:[
+      { q:"'Steelman before critique' asks Claude to:", opts:["Summarize your idea","Find flaws immediately","Argue for the best version of your idea before critiquing it","Agree with everything you say"], correct:2 },
+      { q:"'Socratic mode' is most useful when:", opts:["You want a quick answer","You need code written","Your problem is not well-defined yet","You want a list of ideas"], correct:2 },
+      { q:"Red teaming in Claude prompting means:", opts:["Testing different models","Asking Claude to find every vulnerability in your plan as if it wants the plan to fail","Getting multiple outputs","Using a competitive analysis framework"], correct:1 },
+      { q:"'Reverse prompting' means:", opts:["Starting prompts with questions","Asking Claude to write the ideal prompt for your goal","Reversing the CRAFT order","Undoing a previous instruction"], correct:1 }
+    ]
+  },
+  {
+    id:'m11', num:11, tier:'storm', title:'Claude API Fundamentals', xp:200, time:'35 min',
+    content:`
+<h3>From chat to API: the mental shift</h3>
+<p>The Claude chat interface is the beginning. The Anthropic API is where you build. Through the API, you can embed Claude in your own products, automate at scale, and design experiences impossible in a chat window.</p>
+<h3>Core API concepts</h3>
+<p><strong>Messages API:</strong> The primary way to interact with Claude. You send a list of messages with roles (user/assistant) and receive a response. Every chat session you've had is this API under the hood.</p>
+<p><strong>System prompts:</strong> Text sent before the conversation that shapes Claude's entire behavior. This is where you bake in persona, constraints, and instructions that apply to every user message without users seeing them.</p>
+<div class="code-block">import anthropic
+
+client = anthropic.Anthropic(api_key="your-key")
+
+message = client.messages.create(
+    model="claude-opus-4-5",
+    max_tokens=1024,
+    system="You are a helpful assistant for a legal firm. Never give specific legal advice. Always recommend consulting a licensed attorney.",
+    messages=[
+        {"role": "user", "content": "What should I do about my contract dispute?"}
+    ]
+)
+
+print(message.content[0].text)</div>
+<h3>Key parameters</h3>
+<p><strong>max_tokens:</strong> Maximum length of Claude's response. Set this deliberately — too low truncates, too high wastes cost on tasks that need short answers.</p>
+<p><strong>temperature:</strong> Controls randomness. 0 = deterministic (best for code, analysis). 1 = creative (best for brainstorming, writing variations).</p>
+<p><strong>Streaming:</strong> Get tokens as they're generated rather than waiting for the full response. Essential for any user-facing application where latency matters.</p>
+<div class="challenge-box"><h4>🌩 Storm Challenge</h4><p>Set up the Anthropic Python SDK, create a simple script that takes a user question as a command-line argument and returns a Claude response. Add a system prompt that makes Claude behave as a specific type of advisor for your industry.</p></div>
+    `,
+    quiz:[
+      { q:"System prompts in the Claude API are:", opts:["User messages that come first","Instructions that shape Claude's behavior across all messages, invisible to users","Optional formatting hints","The same as user messages"], correct:1 },
+      { q:"A temperature of 0 in the API produces:", opts:["More creative outputs","Random responses","Deterministic outputs — best for code and analysis","An error"], correct:2 },
+      { q:"Streaming in the API is important for user-facing apps because:", opts:["It reduces API costs","It increases accuracy","It reduces perceived latency by delivering tokens as they're generated","It's required by the API"], correct:2 },
+      { q:"What does max_tokens control?", opts:["The cost of the API call","The maximum length of Claude's response","The number of messages in the conversation","The temperature setting"], correct:1 }
+    ]
+  },
+  {
+    id:'m12', num:12, tier:'storm', title:'Agent & Pipeline Design', xp:200, time:'35 min',
+    content:`
+<h3>What is an AI agent?</h3>
+<p>An agent is Claude with the ability to take actions in loops — reasoning about a goal, deciding on actions, executing them, observing results, and reasoning again. This is fundamentally different from a single-call interaction.</p>
+<h3>The agent loop</h3>
+<p>Every Claude agent runs some version of this loop:</p>
+<ol>
+  <li><strong>Observe</strong> — What's the current state? What information do I have?</li>
+  <li><strong>Think</strong> — What action should I take next?</li>
+  <li><strong>Act</strong> — Execute the action (tool call, web search, code execution, etc.)</li>
+  <li><strong>Update</strong> — Add the result to context, loop back to Observe</li>
+</ol>
+<h3>Tool use: giving Claude hands</h3>
+<p>Through the API, you can define tools (functions) that Claude can decide to call. Claude picks the right tool, passes parameters, you execute the function, return the result. This gives Claude the ability to search the web, query databases, send emails, run code, and more.</p>
+<div class="code-block">tools = [
+    {
+        "name": "search_web",
+        "description": "Search the web for current information",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "Search query"}
+            },
+            "required": ["query"]
+        }
+    }
+]
+
+# Claude will decide when to call this tool</div>
+<h3>Pipeline design patterns</h3>
+<p><strong>Sequential pipeline:</strong> Output of step N feeds into step N+1. Good for document processing, content pipelines, multi-stage analysis.</p>
+<p><strong>Parallel pipeline:</strong> Multiple Claude calls run simultaneously, results merged. Good for comparing approaches, processing multiple documents at once.</p>
+<p><strong>Routing:</strong> A classifier Claude call decides which specialized agent/pipeline handles the input. Scales complex systems without one mega-agent.</p>
+<div class="challenge-box"><h4>🌩 Storm Challenge</h4><p>Design (on paper or in code) a 3-step pipeline that takes a raw customer support email as input and outputs a categorized, prioritized, draft-response package. Define what Claude does at each step and what data passes between steps.</p></div>
+    `,
+    quiz:[
+      { q:"The core loop of a Claude agent is:", opts:["Input → Output","Observe → Think → Act → Update (loop)","Read → Write → Read","System → User → Assistant"], correct:1 },
+      { q:"Tool use in the Claude API allows:", opts:["Claude to access more training data","Claude to call functions that interact with external systems","Faster token generation","Longer system prompts"], correct:1 },
+      { q:"A routing pattern in agent design is used to:", opts:["Speed up individual API calls","Use multiple models simultaneously","Direct different types of inputs to specialized handlers","Store conversation history"], correct:2 },
+      { q:"A parallel pipeline is most useful when:", opts:["You need strict sequential processing","Multiple independent tasks can be processed simultaneously","Context from step 1 is needed in step 2","You want to minimize API costs"], correct:1 }
+    ]
+  },
+  {
+    id:'m13', num:13, tier:'storm', title:'Custom Knowledge Systems', xp:200, time:'30 min',
+    content:`
+<h3>Giving Claude your knowledge</h3>
+<p>Claude's training data has a cutoff. It doesn't know your company's internal docs, your product specifications, your research corpus, or your proprietary data. Custom knowledge systems solve this — you feed Claude the relevant knowledge at runtime.</p>
+<h3>RAG: Retrieval-Augmented Generation</h3>
+<p>RAG is the dominant pattern for custom knowledge. Instead of stuffing every document into every prompt (expensive, limited), you:</p>
+<ol>
+  <li>Index your documents into a vector database (chunk, embed, store)</li>
+  <li>When a user asks a question, embed the question</li>
+  <li>Retrieve the most semantically similar document chunks</li>
+  <li>Stuff those chunks into Claude's context</li>
+  <li>Ask Claude to answer using only the provided context</li>
+</ol>
+<h3>Context stuffing (simpler RAG)</h3>
+<p>For smaller knowledge bases (under ~100k tokens), skip the vector database. At conversation start, paste the entire knowledge base into the system prompt. Claude's large context window handles it. For a company FAQ, a product manual, or a set of internal policies — this often works perfectly.</p>
+<div class="code-block">system = f"""You are a customer support agent for Acme Corp.
+Answer questions using ONLY the information in the knowledge base below.
+If the answer isn't in the knowledge base, say so — don't make up answers.
+
+KNOWLEDGE BASE:
+{company_docs}
+"""</div>
+<h3>Structured knowledge vs. unstructured</h3>
+<p>For data that follows a schema (CRM records, product catalogs, inventory), structured RAG + SQL generation often beats unstructured document retrieval. Claude can write and execute SQL queries against your database when given the schema.</p>
+<div class="challenge-box"><h4>🌩 Storm Challenge</h4><p>Build a simple "ask my docs" script. Take 3-5 documents relevant to your work. Chunk them. Embed them with a simple embedding model. Retrieve relevant chunks. Ask Claude to answer a question using only those chunks.</p></div>
+    `,
+    quiz:[
+      { q:"What problem does RAG (Retrieval-Augmented Generation) solve?", opts:["Claude's context window being too large","Giving Claude access to knowledge beyond its training data","Reducing API costs","Increasing response speed"], correct:1 },
+      { q:"Context stuffing is most appropriate when:", opts:["Your knowledge base is over 1 million tokens","You need real-time data","Your knowledge base is small enough to fit in Claude's context window","You're building a multi-user system"], correct:2 },
+      { q:"In a RAG pipeline, 'retrieval' refers to:", opts:["Getting Claude's response","Finding semantically similar document chunks for a given query","Downloading your documents","Extracting text from PDFs"], correct:1 },
+      { q:"For structured data like CRM records, what approach often works better than document RAG?", opts:["Just asking Claude to guess","Pasting all records into the prompt","SQL generation against the database schema","Unstructured text embedding"], correct:2 }
+    ]
+  },
+  {
+    id:'m14', num:14, tier:'storm', title:'Master Prompt Engineering', xp:200, time:'35 min',
+    content:`
+<h3>At this level, everything is intentional</h3>
+<p>You know CRAFT. You know advanced techniques. Master prompt engineering is about moving from recipes to principles — understanding WHY prompts work so you can invent the right technique for any novel situation.</p>
+<h3>Prompt as specification language</h3>
+<p>Treat every prompt as a specification. The same rigor you'd apply to a software requirements doc applies here. Ambiguity in a spec produces defects. Ambiguity in a prompt produces off-target outputs.</p>
+<p><strong>Specify by example:</strong> Show Claude exactly what the output should look like with a concrete example. "Format: exactly like this example: [example]" is often more effective than describing the format in words.</p>
+<p><strong>Negative space:</strong> Specify what NOT to do, not just what to do. The most common prompt failures come from Claude filling in unspecified decisions in ways you didn't want.</p>
+<h3>Evaluation-driven prompting</h3>
+<p>Build a test set. For any prompt you use repeatedly, create 10-20 example inputs and acceptable outputs. Measure prompt changes against this test set. You're now engineering prompts, not guessing.</p>
+<h3>Meta-prompting</h3>
+<p>Ask Claude to improve your prompts. "Here is a prompt I'm using: [prompt]. Here is a representative output: [output]. The output fails in these ways: [issues]. Rewrite the prompt to fix these issues while preserving [things that work]." Claude is often the best prompt engineer for Claude.</p>
+<div class="callout"><strong>🔑 Elite Insight</strong>The best prompt engineers spend more time evaluating outputs than writing prompts. You cannot improve what you don't measure.</div>
+<div class="challenge-box"><h4>🌩 Storm Challenge</h4><p>Take a prompt you use regularly. Run it on 10 different inputs. Score the outputs on a 1-5 scale against your own criteria. Identify the most common failure mode. Rewrite the prompt specifically to address that failure mode. Re-test.</p></div>
+    `,
+    quiz:[
+      { q:"Treating a prompt as a specification means:", opts:["Making it as short as possible","Applying the same rigor as a software requirements doc — eliminating ambiguity","Using technical language only","Adding as many constraints as possible"], correct:1 },
+      { q:"Evaluation-driven prompting requires:", opts:["A large team","Creating test cases and measuring prompt changes against them","Only using the API","Working in Python"], correct:1 },
+      { q:"Meta-prompting means:", opts:["Prompting about philosophical topics","Using Claude to improve your own prompts","Combining multiple frameworks","Testing prompts in parallel"], correct:1 },
+      { q:"'Negative space' in prompting refers to:", opts:["Using dark themes","Empty prompts","Specifying what NOT to do to prevent unwanted output patterns","Leaving context out intentionally"], correct:2 }
+    ]
+  },
+  {
+    id:'m15', num:15, tier:'storm', title:'Elite Certification Challenge', xp:200, time:'45 min',
+    content:`
+<h3>This is the final test</h3>
+<p>You've covered 14 modules across the full spectrum — mindset, frameworks, conversation design, daily workflows, advanced techniques, API fundamentals, agent architecture, RAG, and master prompt engineering. Now it all converges.</p>
+<h3>The challenge structure</h3>
+<p>This module's quiz is harder. It pulls from across the entire Storm curriculum and includes scenario-based questions that require synthesis, not recall. There is no shortcut. Either you know it, or you need to go back.</p>
+<h3>What Elite Certification means</h3>
+<p>Completing all 15 modules and passing the quizzes with a 75%+ average across the curriculum certifies you as a <strong>ClaudeX Elite Practitioner</strong>. This is the top 3% of Claude users — people who don't just use Claude, they build with it.</p>
+<h3>Your ongoing practice system</h3>
+<p>Certification is a checkpoint, not a destination. The Claude landscape evolves rapidly. The foundation you have — deep mental models, evaluation habits, architectural thinking — is what makes you adaptable as Claude's capabilities grow.</p>
+<p><strong>Stay sharp:</strong> Follow Anthropic's release notes. Every new capability is an opportunity for someone who already thinks in Claude. Build one Claude-powered tool per month. Share what you learn.</p>
+<div class="callout"><strong>🏆 You made it</strong>Most people who buy courses don't finish them. You did. That's not nothing — it's the same completion discipline that separates people who get results from those who accumulate knowledge without applying it. Now go build something with this.</div>
+<div class="challenge-box"><h4>🌩 Elite Challenge</h4><p>Design a complete Claude-powered product from scratch. Define: the user problem, the Claude architecture (single call vs. agent vs. pipeline), the knowledge system (if any), the system prompt, the evaluation criteria, and one potential failure mode with its mitigation. Present it as a one-page brief.</p></div>
+    `,
+    quiz:[
+      { q:"What distinguishes evaluation-driven prompting from regular prompting?", opts:["Using longer prompts","Measuring outputs against a test set to guide improvements","Asking for more detailed outputs","Switching between models"], correct:1 },
+      { q:"In a RAG pipeline, why do we chunk documents before embedding?", opts:["To reduce file size","Because embedding APIs have token limits and retrieval is more precise with smaller chunks","To make them easier to read","It's required by Claude's API"], correct:1 },
+      { q:"An agent 'routing' pattern is valuable because:", opts:["It's the simplest architecture","It allows different input types to be handled by specialized systems without one mega-agent","It reduces latency to zero","It eliminates the need for system prompts"], correct:1 },
+      { q:"At the master prompt engineering level, the most important habit is:", opts:["Writing longer prompts","Memorizing prompt formulas","Building evaluation criteria and measuring prompt performance","Using multiple Claude models"], correct:2 }
+    ]
+  }
+];
+
+const FAQS = [
+  { q:"Is there really no refund policy?", a:"Correct — all sales are final, no exceptions. We're confident in the quality of this course, which is why we've made the curriculum fully visible before purchase. Please review the modules carefully and choose the plan that fits your current level before buying." },
+  { q:"Do I need to know anything about AI before starting?", a:"No. The Starter plan begins from zero — no technical background required. Starter covers Modules 1–3. You can upgrade to Complete or Pro at any time to unlock the full 15-module curriculum." },
+  { q:"Why is this text-only? No videos?", a:"Text-based learning is faster to consume, easier to reference, and works anywhere — on a phone, during a commute, between meetings. The content is designed to be dense and practical, not padded to fill video time." },
+  { q:"What is the difference between Complete and Pro?", a:"Both give you all 15 modules, the full curriculum, and the templates library. Pro adds monthly live Q&A sessions, priority community support, and the elite certification credential — for people who want ongoing mentorship alongside self-paced study." },
+  { q:"Can I upgrade my plan later?", a:"Contact us via the email in your welcome message and we'll arrange a top-up payment for the difference. Your progress in completed modules is preserved." },
+  { q:"How does the quiz system work?", a:"Each module ends with 4 questions. You need to answer at least 3 correctly to unlock the next module. If you fail, you can review the material and retake it immediately. No limits on retakes." },
+];
+
+/* ════════════════════════════════════════
+   STATE
+════════════════════════════════════════ */
+const state = {
+  page:'landing', plan:null
+};
+
+/* ════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════ */
+function goTo(page) {
+  state.page = page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pg-'+page).classList.add('active');
+  window.scrollTo(0,0);
+  if(page==='course') renderDocument();
+}
+
+function selectPlan(plan) {
+  state.plan = plan;
+  goTo('payment');
+  renderPayment();
+}
+
+/* ════════════════════════════════════════
+   THEME
+════════════════════════════════════════ */
+let darkMode = window.matchMedia('(prefers-color-scheme:dark)').matches;
+function setTheme(dark) {
+  darkMode = dark;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  document.body && (document.body.style.background = 'var(--bg)');
+  document.getElementById('theme-btn').textContent = dark ? '☀️' : '🌙';
+}
+document.getElementById('theme-btn').addEventListener('click', ()=>setTheme(!darkMode));
+
+/* ════════════════════════════════════════
+   CURRICULUM TABS
+════════════════════════════════════════ */
+function showTier(tier) {
+  document.querySelectorAll('.curr-tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderCurriculum(tier);
+}
+function renderCurriculum(filter='all') {
+  const container = document.getElementById('curr-modules');
+  const mods = filter==='all' ? MODULES : MODULES.filter(m=>m.tier===filter||(filter==='surge'&&m.tier==='spark')||(filter==='storm'));
+  const show = filter==='all' ? MODULES : filter==='storm' ? MODULES : filter==='surge' ? MODULES.filter(m=>m.tier==='spark'||m.tier==='surge') : MODULES.filter(m=>m.tier==='spark');
+  container.innerHTML = show.map(m=>{
+    const tierLabel = m.tier==='spark'?'All Plans':m.tier==='surge'?'Complete+':'Pro Only';
+    const tierClass = 'tier-'+m.tier;
+    return `<div class="mod-row">
+      <div class="mod-num">${String(m.num).padStart(2,'0')}</div>
+      <div class="mod-info">
+        <div class="mod-title">${m.title}</div>
+        <div class="mod-meta">⏱ ${m.time} · ${m.xp} XP</div>
+      </div>
+      <span class="mod-tier ${tierClass}">${tierLabel}</span>
+    </div>`;
+  }).join('');
+}
+
+/* ════════════════════════════════════════
+   FAQ
+════════════════════════════════════════ */
+function renderFAQ() {
+  document.getElementById('faq-list').innerHTML = FAQS.map((f,i)=>`
+    <div class="faq-item" id="faq-${i}">
+      <button class="faq-q" onclick="toggleFAQ(${i})">${f.q}<span class="arrow">▼</span></button>
+      <div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>
+    </div>
+  `).join('');
+}
+function toggleFAQ(i) {
+  const el = document.getElementById('faq-'+i);
+  el.classList.toggle('open');
+}
+
+/* ════════════════════════════════════════
+   PAYMENT
+════════════════════════════════════════ */
+function renderPayment() {
+  const p = PLANS[state.plan];
+  const colors = {spark:'#18DCA0',surge:'#4F3CC9',storm:'#E84393'};
+  const col = colors[state.plan];
+  document.getElementById('pay-dot').style.background = col;
+  document.getElementById('pay-plan-name').textContent = p.emoji+' '+p.name+' Plan';
+  document.getElementById('pay-plan-sub').textContent = p.label+' · '+p.moduleCount+(p.moduleCount===3?' modules':' modules (full course)');
+  document.getElementById('pay-price-line').innerHTML = '<span style="text-decoration:line-through;color:var(--muted);margin-right:6px">$'+p.origPrice+'</span>$'+p.price+'.00';
+  document.getElementById('pay-total').textContent = '$'+p.price+'.00';
+  document.getElementById('pay-btn-price2').textContent = '$'+p.price+' USD';
+  const includesMap = {
+    spark:'Modules 1–3 · Claude Mindset, CRAFT Framework, Conversation Architecture · Lifetime access',
+    surge:'All 15 modules · Full course + Prompt templates library + Community access + Completion certificate',
+    storm:'All 15 modules + Live monthly Q&A sessions + Priority support + Elite certification + Pro credential'
+  };
+  document.getElementById('pay-includes').textContent = includesMap[state.plan];
+
+  // Payment link placeholder — wire up when processor is ready
+  // const link = PAYMENT_LINKS[state.plan]; if (link) { ... }
+}
+
+/* ════════════════════════════════════════
+   PDF DOCUMENT DELIVERY
+════════════════════════════════════════ */
+function renderDocument() {
+  const plan = PLANS[state.plan];
+  const planMods = MODULES.slice(0, plan.moduleCount);
+  const col = plan.color;
+
+  // Update plan chip in bar
+  const chip = document.getElementById('pdf-plan-chip');
+  chip.textContent = plan.emoji + ' ' + plan.name + ' Plan';
+  chip.style.background = col + '18';
+  chip.style.color = col;
+  chip.style.border = '1px solid ' + col + '44';
+
+  const tierColors = {spark:'var(--spark)',surge:'var(--surge)',storm:'var(--storm)'};
+  const tierLabels  = {spark:'Beginner',surge:'Intermediate',storm:'Expert'};
+
+  // Build TOC items
+  const tocItems = planMods.map(m=>`
+    <div class="doc-toc-item">
+      <div class="doc-toc-num">${m.num}</div>
+      <span>${m.title}</span>
+      <span style="margin-left:auto;font-size:.78rem;color:var(--muted)">~${m.time}</span>
+    </div>`).join('');
+
+  // Build module sections
+  const moduleSections = planMods.map(m=>`
+    <section class="doc-module">
+      <div class="doc-module-header">
+        <div class="doc-mod-tag-row">
+          <span class="chip" style="background:${tierColors[m.tier]}18;color:${tierColors[m.tier]}">${tierLabels[m.tier]}</span>
+          <span class="chip" style="background:var(--acc-bg);color:var(--accent)">⏱ ~${m.time}</span>
+          <span class="chip" style="background:rgba(79,60,201,.08);color:var(--primary)">Module ${m.num} of ${planMods.length}</span>
+        </div>
+        <h1 class="doc-mod-h1">Module ${m.num}: ${m.title}</h1>
+        <div class="doc-mod-meta">
+          <span>📖 Text · Self-study</span>
+          <span>⚡ +${m.xp} XP</span>
+        </div>
+      </div>
+      <div class="content-body">${m.content}</div>
+    </section>`).join('');
+
+  // Completion message for Pro plan
+  const completionNote = plan.name === 'Pro' ? `
+    <div style="text-align:center;padding:48px 24px;background:linear-gradient(135deg,rgba(79,60,201,.07),rgba(24,220,160,.05));border-radius:var(--r);border:1px solid var(--border);margin-top:64px">
+      <div style="font-size:2.5rem;margin-bottom:12px">🏆</div>
+      <div style="font-family:var(--ff-head);font-size:1.4rem;font-weight:800;margin-bottom:8px;color:var(--primary)">You're ClaudeX Certified</div>
+      <p style="color:var(--muted);font-size:.95rem">Complete all 15 modules, join the live Q&amp;A sessions, and claim your Pro certificate.</p>
+    </div>` : '';
+
+  document.getElementById('course-doc').innerHTML = `
+    <!-- TIP BOX -->
+    <div class="pdf-tip">
+      <div class="pdf-tip-icon">💡</div>
+      <div class="pdf-tip-text">
+        <strong>How to save this as a PDF</strong>
+        Click <strong>Save as PDF</strong> above — your browser's print dialog will open. Choose "Save as PDF" as the destination. On Mac: ⌘P → Save as PDF. On Windows: Ctrl+P → Microsoft Print to PDF.
+      </div>
+    </div>
+
+    <!-- COVER PAGE -->
+    <div class="doc-cover">
+      <div class="doc-cover-logo">Claude<span>X</span></div>
+      <div class="doc-plan-badge" style="background:${col}18;color:${col};border:1.5px solid ${col}44">${plan.emoji} ${plan.name} Plan · ${plan.label}</div>
+      <h1 class="doc-cover-title">Master Claude AI — From Zero to Pro</h1>
+      <p class="doc-cover-sub">Your complete, self-study course. Read, apply, and transform how you work with AI.</p>
+      <div style="font-size:.82rem;color:var(--muted);margin-top:8px">claudex.co · ${plan.moduleCount} modules · Lifetime access</div>
+
+      <!-- TABLE OF CONTENTS -->
+      <div class="doc-toc" style="margin-top:40px">
+        <div class="doc-toc-title">Contents</div>
+        ${tocItems}
+      </div>
+    </div>
+
+    <!-- MODULE SECTIONS -->
+    ${moduleSections}
+
+    ${completionNote}
+  `;
+}
+
+/* ════════════════════════════════════════
+   DEMO ANIMATION
+════════════════════════════════════════ */
+const demoLines = [
+  "Absolutely! CRAFT = <strong>C</strong>ontext, <strong>R</strong>ole, <strong>A</strong>ction, <strong>F</strong>ormat, <strong>T</strong>arget. Let me build this out for your launch email...",
+  "Here's your launch email using CRAFT:\n\n<em>Subject: [Product] is live — here's what it means for you...</em>\n\nSpecifically crafted for skeptical technical buyers.",
+];
+let demoLine = 0, demoChar = 0;
+function animateDemo() {
+  const el = document.getElementById('demo-ai-text');
+  if(!el) return;
+  const txt = demoLines[demoLine];
+  if(demoChar < txt.length) {
+    el.innerHTML = txt.slice(0,demoChar+1) + '<span class="cursor"></span>';
+    demoChar++;
+    setTimeout(animateDemo, 18);
+  } else {
+    setTimeout(()=>{
+      demoChar=0;
+      demoLine=(demoLine+1)%demoLines.length;
+      el.innerHTML = '<span class="cursor"></span>';
+      setTimeout(animateDemo,400);
+    },2200);
+  }
+}
+
+/* ════════════════════════════════════════
+   INIT
+════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   ALREADY PAID MODAL
+════════════════════════════════════════ */
+function openAlreadyPaid() {
+  const overlay = document.getElementById('already-paid-overlay');
+  overlay.style.display = 'flex';
+  document.getElementById('ap-plan-list').innerHTML = Object.entries(PLANS).map(([key, p])=>`
+    <button onclick="unlockPlan('${key}')" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;border:2px solid var(--border);background:var(--surf2);text-align:left;cursor:pointer;transition:all .18s;width:100%"
+      onmouseover="this.style.borderColor='${p.color}';this.style.background='${p.color}10'"
+      onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--surf2)'">
+      <span style="font-size:1.5rem">${p.emoji}</span>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:.95rem;color:var(--text)">${p.name} Plan</div>
+        <div style="font-size:.78rem;color:var(--muted)">${p.label} · ${p.moduleCount} module${p.moduleCount>1?'s':''} · $${p.price}</div>
+      </div>
+      <span style="font-size:.8rem;color:${p.color};font-weight:700">Unlock →</span>
+    </button>`).join('');
+}
+function closeAlreadyPaid() {
+  document.getElementById('already-paid-overlay').style.display = 'none';
+}
+function unlockPlan(planKey) {
+  closeAlreadyPaid();
+  state.plan = planKey;
+  goTo('course');
+}
+// Close on backdrop click
+document.getElementById('already-paid-overlay').addEventListener('click', function(e){
+  if(e.target === this) closeAlreadyPaid();
+});
+
+renderCurriculum();
+renderFAQ();
+animateDemo();
+setTheme(darkMode);
+
+// ── PAYPAL RETURN: auto-unlock course if returning from successful payment ──
+(function(){
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const rPlan = params.get('plan');
+    const rPaid = params.get('paid');
+    if(rPaid==='1' && PLANS[rPlan]) {
+      state.plan = rPlan;
+      goTo('course');
+    }
+  } catch(e){}
+})();
+</script>
